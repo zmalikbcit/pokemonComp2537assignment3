@@ -1,30 +1,32 @@
 // Game State
-let firstCard   = undefined;
-let secondCard  = undefined;
-let lockBoard   = false;
-let clicks      = 0;
+let firstCard = undefined;
+let secondCard = undefined;
+let lockBoard = false;
+let clicks = 0;
 let pairsMatched = 0;
-let totalPairs  = 0;
-let gameTimer   = null;
+let totalPairs = 0;
+let gameTimer = null;
 let timeRemaining = 0;
 let gameStarted = false;
 let powerUpUsed = false;
+let gameClicks = 0;
+let gamePairsMatched = 0;
 
 // Difficulty Settings
 const DIFFICULTY = {
-  easy:   { pairs: 3,  time: 60  },
-  medium: { pairs: 6,  time: 90  },
-  hard:   { pairs: 10, time: 120 }
+  easy: { pairs: 3, time: 60 },
+  medium: { pairs: 6, time: 90 },
+  hard: { pairs: 10, time: 120 }
 };
 
 let currentDifficulty = 'easy';
 
-// get pokemon from okeAPI
+// get pokemon from PokeAPI
 async function fetchRandomPokemon(count) {
   // Get full list (limit to first 1025 which all have official artwork)
-  const res  = await fetch('https://pokeapi.co/api/v2/pokemon?limit=1025');
+  const res = await fetch('https://pokeapi.co/api/v2/pokemon?limit=1025');
   const data = await res.json();
-  const all  = data.results;
+  const all = data.results;
 
   // Shuffle the full list and pick/count unique Pokemon
   const shuffled = [...all].sort(() => Math.random() - 0.5);
@@ -34,10 +36,10 @@ async function fetchRandomPokemon(count) {
   const pokemonData = await Promise.all(
     selected.map(async (p) => {
       const detailRes = await fetch(p.url);
-      const detail    = await detailRes.json();
+      const detail = await detailRes.json();
       return {
         name: detail.name,
-        img:  detail.sprites.other['official-artwork'].front_default
+        img: detail.sprites.other['official-artwork'].front_default
       };
     })
   );
@@ -52,16 +54,18 @@ async function startGame() {
 
   // Reset all state
   clearInterval(gameTimer);
-  clicks        = 0;
-  pairsMatched  = 0;
-  firstCard     = undefined;
-  secondCard    = undefined;
-  lockBoard     = false;
-  powerUpUsed   = false;
-  gameStarted   = false;
+  clicks = 0;
+  pairsMatched = 0;
+  gameClicks = 0;
+  gamePairsMatched = 0;
+  firstCard = undefined;
+  secondCard = undefined;
+  lockBoard = false;
+  powerUpUsed = false;
+  gameStarted = false;
 
   const { pairs, time } = DIFFICULTY[currentDifficulty];
-  totalPairs    = pairs;
+  totalPairs = pairs;
   timeRemaining = time;
 
   updateStatus();
@@ -109,7 +113,7 @@ async function startGame() {
     updateStatus();
 
   } catch (err) {
-    $('#game_grid').html('<div id="loading_msg"><p>⚠️ Failed to load Pokemon. Check your connection and try again.</p></div>');
+    $('#game_grid').html('<div id="loading_msg"><p>Failed to load Pokemon. Check your connection and try again.</p></div>');
     setControlsDisabled(false);
     console.error('Failed to fetch Pokemon:', err);
   }
@@ -128,6 +132,7 @@ function handleCardClick() {
 
   // Flip this card
   $(this).addClass('flip');
+  gameClicks++;
   clicks++;
   updateStatus();
 
@@ -137,30 +142,31 @@ function handleCardClick() {
   } else {
     // Second card of the pair
     secondCard = $(this);
-    lockBoard  = true;
+    lockBoard = true;
 
     if (firstCard.data('name') === secondCard.data('name')) {
       // Match found
       firstCard.addClass('matched').off('click');
       secondCard.addClass('matched').off('click');
+      gamePairsMatched++;
       pairsMatched++;
       updateStatus();
 
       // Reset for next pair
-      firstCard  = undefined;
+      firstCard = undefined;
       secondCard = undefined;
-      lockBoard  = false;
+      lockBoard = false;
 
       // Check win condition
-      if (pairsMatched === totalPairs) {
+      if (gamePairsMatched === totalPairs) {
         endGame(true);
       }
 
     } else {
-      // No match — flip both cards back after a delay
+      // No match, flip both cards back after a delay
       const f = firstCard;
       const s = secondCard;
-      firstCard  = undefined;
+      firstCard = undefined;
       secondCard = undefined;
 
       setTimeout(() => {
@@ -197,7 +203,7 @@ function startTimer() {
 function endGame(won) {
   clearInterval(gameTimer);
   gameStarted = false;
-  lockBoard   = true;
+  lockBoard = true;
 
   // Prevent all card clicks
   $('.card').off('click');
@@ -206,18 +212,18 @@ function endGame(won) {
     showMessage(
       true,
       'You Win!',
-      'You matched all ' + totalPairs + ' Pokemon pairs in ' + clicks + ' clicks!'
+      'You matched all ' + totalPairs + ' Pokemon pairs in ' + gameClicks + ' clicks!'
     );
   } else {
     showMessage(
       false,
       'Game Over!',
-      'Time ran out! You matched ' + pairsMatched + ' of ' + totalPairs + ' pairs.'
+      'Time ran out! You matched ' + gamePairsMatched + ' of ' + totalPairs + ' pairs.'
     );
   }
 }
 
-// ---------- Win / Lose Overlay ----------
+// Win / Lose Overlay
 function showMessage(won, title, subtitle) {
   const type = won ? 'win' : 'lose';
   const overlay = $(
