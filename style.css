@@ -1,0 +1,567 @@
+/* ============================================================
+   POKEMON MEMORY GAME — CSS
+   ============================================================ */
+
+/* ---------- CSS Variables (Light Theme) ---------- */
+:root {
+  --bg: #f0f0f0;
+  --header-bg: #cc0000;
+  --header-text: #ffffff;
+  --header-shadow: rgba(0,0,0,0.3);
+  --status-bg: #1a1a1a;
+  --status-text: #ffffff;
+  --stat-value-color: #ffcb05;
+  --card-shadow: rgba(0,0,0,0.25);
+  --card-bg: #ffffff;
+  --card-border: #ddd;
+  --btn-primary-bg: #ffcb05;
+  --btn-primary-text: #1a1a1a;
+  --btn-primary-hover: #e6b800;
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-text: #cc0000;
+  --btn-secondary-border: #ffffff;
+  --btn-secondary-hover: #f5f5f5;
+  --btn-power-bg: #7b2d8b;
+  --btn-power-text: #ffffff;
+  --btn-power-hover: #9b3dab;
+  --diff-active-bg: #ffcb05;
+  --diff-active-text: #1a1a1a;
+  --diff-bg: rgba(255,255,255,0.15);
+  --diff-text: #ffffff;
+  --grid-bg: transparent;
+  --prompt-color: #555;
+  --matched-border: #00c853;
+  --matched-glow: rgba(0, 200, 83, 0.4);
+  --overlay-bg: rgba(0,0,0,0.7);
+}
+
+/* ---------- Dark Theme ---------- */
+body.dark {
+  --bg: #0f0e17;
+  --header-bg: #1a0a2e;
+  --header-text: #e0e0e0;
+  --status-bg: #0d0d1a;
+  --status-text: #e0e0e0;
+  --stat-value-color: #ffcb05;
+  --card-shadow: rgba(0,0,0,0.6);
+  --card-bg: #1e1e2e;
+  --card-border: #333;
+  --btn-primary-bg: #ffcb05;
+  --btn-primary-text: #1a1a1a;
+  --btn-primary-hover: #e6b800;
+  --btn-secondary-bg: transparent;
+  --btn-secondary-text: #e0d6ff;
+  --btn-secondary-border: #e0d6ff;
+  --btn-secondary-hover: rgba(255,255,255,0.1);
+  --btn-power-bg: #9b3dab;
+  --btn-power-text: #ffffff;
+  --btn-power-hover: #b34dc3;
+  --diff-active-bg: #ffcb05;
+  --diff-active-text: #1a1a1a;
+  --diff-bg: rgba(255,255,255,0.08);
+  --diff-text: #ccc;
+  --grid-bg: transparent;
+  --prompt-color: #888;
+  --matched-glow: rgba(0, 200, 83, 0.5);
+  --overlay-bg: rgba(0,0,0,0.85);
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  min-height: 100vh;
+  transition: background 0.3s ease;
+}
+
+/* ---------- Header ---------- */
+#main_header {
+  background: var(--header-bg);
+  color: var(--header-text);
+  box-shadow: 0 4px 16px var(--header-shadow);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+#title_bar {
+  text-align: center;
+  padding: 14px 20px 10px;
+  border-bottom: 2px solid rgba(255,255,255,0.15);
+}
+
+#game_title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.1rem;
+  color: var(--header-text);
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.4);
+  letter-spacing: 1px;
+}
+
+/* ---------- Controls Bar ---------- */
+#controls_bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 12px 20px;
+  border-bottom: 2px solid rgba(255,255,255,0.1);
+}
+
+.control_group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.control_label {
+  font-size: 0.65rem;
+  font-family: 'Press Start 2P', monospace;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+/* Difficulty radio buttons */
+#difficulty_btns {
+  display: flex;
+  gap: 6px;
+}
+
+.diff_label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+  cursor: pointer;
+}
+
+.diff_label input[type="radio"] {
+  display: none;
+}
+
+.diff_label span,
+.diff_label {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--diff-bg);
+  color: var(--diff-text);
+  transition: all 0.2s ease;
+  border: 2px solid transparent;
+  user-select: none;
+}
+
+.diff_label:has(input:checked) {
+  background: var(--diff-active-bg);
+  color: var(--diff-active-text);
+  border-color: transparent;
+}
+
+/* Theme toggle */
+#theme_toggle_wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme_label {
+  font-size: 1rem;
+}
+
+.toggle_switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+
+.toggle_switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.25);
+  border-radius: 24px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.slider::before {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  bottom: 3px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.3s;
+}
+
+.toggle_switch input:checked + .slider {
+  background: #7b2d8b;
+}
+
+.toggle_switch input:checked + .slider::before {
+  transform: translateX(22px);
+}
+
+/* Game Buttons */
+#btn_group {
+  gap: 8px;
+}
+
+.game_btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
+}
+
+.primary_btn {
+  background: var(--btn-primary-bg);
+  color: var(--btn-primary-text);
+}
+.primary_btn:hover {
+  background: var(--btn-primary-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255,203,5,0.4);
+}
+
+.secondary_btn {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border: 2px solid var(--btn-secondary-border);
+}
+.secondary_btn:hover {
+  background: var(--btn-secondary-hover);
+  transform: translateY(-1px);
+}
+
+.power_btn {
+  background: var(--btn-power-bg);
+  color: var(--btn-power-text);
+}
+.power_btn:hover:not(:disabled) {
+  background: var(--btn-power-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(123,45,139,0.4);
+}
+.power_btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* ---------- Status Bar ---------- */
+#status_bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  background: var(--status-bg);
+  padding: 8px 20px;
+}
+
+.stat_item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4px 16px;
+}
+
+.stat_label {
+  font-size: 0.55rem;
+  font-family: 'Press Start 2P', monospace;
+  color: rgba(255,255,255,0.5);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 2px;
+}
+
+.stat_value {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--stat-value-color);
+  font-family: 'Nunito', sans-serif;
+  line-height: 1;
+}
+
+.stat_divider {
+  width: 1px;
+  height: 32px;
+  background: rgba(255,255,255,0.15);
+}
+
+/* Timer warning */
+#timer.warning {
+  color: #ff5252;
+  animation: pulse 0.8s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ---------- Game Area ---------- */
+#game_area {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 30px 20px 40px;
+  min-height: calc(100vh - 160px);
+}
+
+#game_grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  max-width: 900px;
+  width: 100%;
+}
+
+/* ---------- Start Prompt ---------- */
+#start_prompt {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--prompt-color);
+}
+
+#start_prompt p {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+#start_prompt p strong {
+  color: #cc0000;
+}
+
+.prompt_sub {
+  font-size: 0.9rem !important;
+  font-weight: 400 !important;
+  opacity: 0.7;
+}
+
+/* ---------- Loading ---------- */
+#loading_msg {
+  width: 100%;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--prompt-color);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.pokeball_loader {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #cc0000 50%, #fff 50%);
+  border: 3px solid #1a1a1a;
+  position: relative;
+  animation: spin 1s linear infinite;
+}
+
+.pokeball_loader::before {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: white;
+  border: 3px solid #1a1a1a;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.pokeball_loader::after {
+  content: '';
+  position: absolute;
+  height: 3px;
+  background: #1a1a1a;
+  left: 0; right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------- Cards ---------- */
+.card {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.card:hover:not(.flip):not(.matched) {
+  transform: translateY(-4px) scale(1.03);
+  filter: drop-shadow(0 8px 16px var(--card-shadow));
+}
+
+.front_face,
+.back_face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px var(--card-shadow);
+  border: 3px solid var(--card-border);
+  background: var(--card-bg);
+}
+
+.front_face {
+  transform: rotateY(180deg);
+  padding: 6px;
+  background: var(--card-bg);
+  object-fit: contain;
+}
+
+.back_face {
+  object-fit: cover;
+}
+
+.flip {
+  transform: rotateY(180deg);
+}
+
+/* Matched card glow */
+.matched .front_face {
+  border-color: var(--matched-border);
+  box-shadow: 0 0 16px var(--matched-glow), 0 4px 12px var(--card-shadow);
+}
+
+.matched {
+  cursor: default;
+}
+
+/* Peek animation */
+.peek-reveal {
+  animation: peekFlash 0.3s ease;
+}
+
+@keyframes peekFlash {
+  0% { filter: brightness(1); }
+  50% { filter: brightness(1.4); }
+  100% { filter: brightness(1); }
+}
+
+/* ---------- Win / Lose Overlay ---------- */
+#message_overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#message_box {
+  background: #fff;
+  border-radius: 20px;
+  padding: 40px 50px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  max-width: 380px;
+  width: 90%;
+  animation: slideUp 0.4s ease;
+}
+
+body.dark #message_box {
+  background: #1e1e2e;
+  color: #e0e0e0;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+#message_overlay.win #message_box {
+  border-top: 8px solid #00c853;
+}
+
+#message_overlay.lose #message_box {
+  border-top: 8px solid #cc0000;
+}
+
+#message_emoji {
+  font-size: 3.5rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+#message_title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1rem;
+  margin-bottom: 12px;
+  color: inherit;
+}
+
+#message_sub {
+  font-size: 0.9rem;
+  color: #666;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+body.dark #message_sub {
+  color: #aaa;
+}
+
+#play_again_btn {
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 12px 28px;
+  background: #cc0000;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#play_again_btn:hover {
+  background: #aa0000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(204,0,0,0.4);
+}

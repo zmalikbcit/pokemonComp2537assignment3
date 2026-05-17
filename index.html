@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokémon Memory Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="index.js"></script>
+</head>
+
+<body class="light">
+
+  <!-- Header / Controls -->
+  <header id="main_header">
+    <div id="title_bar">
+      <h1 id="game_title">Pokémon Memory</h1>
+    </div>
+
+    <div id="controls_bar">
+
+      <!-- Difficulty -->
+      <div class="control_group" id="difficulty_group">
+        <span class="control_label">Difficulty</span>
+        <div id="difficulty_btns">
+          <label class="diff_label">
+            <input type="radio" name="difficulty" value="easy" checked> Easy
+          </label>
+          <label class="diff_label">
+            <input type="radio" name="difficulty" value="medium"> Medium
+          </label>
+          <label class="diff_label">
+            <input type="radio" name="difficulty" value="hard"> Hard
+          </label>
+        </div>
+      </div>
+
+      <!-- Theme -->
+      <div class="control_group" id="theme_group">
+        <span class="control_label">Theme</span>
+        <div id="theme_toggle_wrap">
+          <span class="theme_label">☀️</span>
+          <label class="toggle_switch">
+            <input type="checkbox" id="theme_toggle">
+            <span class="slider"></span>
+          </label>
+          <span class="theme_label">🌙</span>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="control_group" id="btn_group">
+        <button id="start_btn" class="game_btn primary_btn">▶ Start</button>
+        <button id="reset_btn" class="game_btn secondary_btn">↺ Reset</button>
+        <button id="power_up_btn" class="game_btn power_btn" disabled>⚡ Peek (1x)</button>
+      </div>
+
+    </div>
+
+    <!-- Status Bar -->
+    <div id="status_bar">
+      <div class="stat_item">
+        <span class="stat_label">Clicks</span>
+        <span class="stat_value" id="clicks">0</span>
+      </div>
+      <div class="stat_divider"></div>
+      <div class="stat_item">
+        <span class="stat_label">Matched</span>
+        <span class="stat_value" id="pairs_matched">0</span>
+      </div>
+      <div class="stat_divider"></div>
+      <div class="stat_item">
+        <span class="stat_label">Pairs Left</span>
+        <span class="stat_value" id="pairs_left">0</span>
+      </div>
+      <div class="stat_divider"></div>
+      <div class="stat_item">
+        <span class="stat_label">Total Pairs</span>
+        <span class="stat_value" id="total_pairs">0</span>
+      </div>
+      <div class="stat_divider"></div>
+      <div class="stat_item">
+        <span class="stat_label">Time</span>
+        <span class="stat_value" id="timer">--</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Game Area -->
+  <main id="game_area">
+    <div id="game_grid">
+      <div id="start_prompt">
+        <p>Press <strong>Start</strong> to begin!</p>
+        <p class="prompt_sub">Choose a difficulty and click Start to load your Pokémon.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- Win/Lose Overlay (injected by JS) -->
+
+</body>
+
+</html>
